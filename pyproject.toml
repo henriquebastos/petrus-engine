@@ -1,0 +1,71 @@
+[project]
+name = "petrus-engine"
+version = "0.1.0"
+description = "Petrus: an embedded Petri net workflow engine with colored tokens, timed transitions, and time travel."
+license = "MIT"
+readme = "README.md"
+authors = [
+    { name = "Henrique Bastos", email = "henrique@bastos.net" },
+]
+requires-python = ">=3.12"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic >=2.7",
+]
+
+[project.optional-dependencies]
+cli = [
+    "black >=24",
+]
+
+[project.scripts]
+petrus-cli = "petrus.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/henriquebastos/petrus-engine"
+Documentation = "https://github.com/henriquebastos/petrus-engine"
+Repository = "https://github.com/henriquebastos/petrus-engine"
+Issues = "https://github.com/henriquebastos/petrus-engine/issues"
+
+[dependency-groups]
+dev = [
+    "pytest >=8.3.4,<9",
+    "black >=24",
+    "ruff >=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/petrus"]
+
+[tool.pytest.ini_options]
+python_files = 'test*.py'
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [
+    ".git",
+    ".venv",
+    ".idea",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint.isort]
+case-sensitive = true
+lines-after-imports = 2

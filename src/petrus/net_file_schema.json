@@ -1,0 +1,347 @@
+{
+  "$comment": "Generated \u2014 do not edit by hand. Regenerate with: python -m petrus.cli gen-json-schema",
+  "$defs": {
+    "ArcKind": {
+      "description": "Kind of arc connecting a place to a transition.\n\n- ``NORMAL`` -- consumes tokens on input, produces on output.\n- ``INHIBITOR`` -- blocks the transition when the place has tokens.\n- ``READ`` -- checks for tokens without consuming them.",
+      "enum": [
+        "normal",
+        "inhibitor",
+        "read"
+      ],
+      "title": "ArcKind",
+      "type": "string"
+    },
+    "FlatArc": {
+      "description": "A flat arc entry with source, target, and optional overrides.\nOnly non-default kind/weight fields are included.",
+      "properties": {
+        "source": {
+          "description": "Dot-separated net path (e.g. 'subnet.node_id')",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "description": "Dot-separated net path (e.g. 'subnet.node_id')",
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArcKind",
+          "default": "normal"
+        },
+        "weight": {
+          "default": 1,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metadata"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "FlatArc",
+      "type": "object"
+    },
+    "PlaceDef": {
+      "description": "Definition of a place in the net. ``initial`` is the number of tokens at the start of execution. An empty ``{}``\nin JSON means zero initial tokens.",
+      "properties": {
+        "initial": {
+          "default": 0,
+          "title": "Initial",
+          "type": "integer"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "interface": {
+          "anyOf": [
+            {
+              "enum": [
+                "input",
+                "output",
+                "awaiting",
+                "control"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interface"
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metadata"
+        }
+      },
+      "title": "PlaceDef",
+      "type": "object"
+    },
+    "RefEntry": {
+      "description": "A ref-subnet mount point in v2 flat format.",
+      "properties": {
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "title": "RefEntry",
+      "type": "object"
+    },
+    "TransitionDef": {
+      "description": "Definition of a transition in the net. ``handler`` and ``guard`` are string names resolved at runtime:\n\n- **handler** -- function called when the transition fires; mutates context.\n- **guard** -- function called to check if the transition is enabled; returns bool based on context. Guards control\n  conditional INPUT (which transition fires). Conditional OUTPUT is modeled with the branch pattern (multiple\n  transitions from one place).",
+      "properties": {
+        "handler": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handler"
+        },
+        "guard": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guard"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metadata"
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "format": "duration",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delay"
+        }
+      },
+      "title": "TransitionDef",
+      "type": "object"
+    },
+    "ViewState": {
+      "description": "Visual/editor state for a Petri net. This captures all visualization concerns that are separate from the pure net\ndefinition:\n\n- **layout** -- Node positions as ``{\"path\": [x, y]}`` mapping. Paths are dot-separated :class:`NetPath` strings\n  like ``\"payment_flow.process\"``.\n- **zoom** -- Current zoom level (1.0 = 100%).\n- **pan** -- Viewport offset as ``[x, y]``.\n- **selected** -- Currently selected node paths.",
+      "properties": {
+        "arcWaypoints": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arcwaypoints"
+        },
+        "layout": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "propertyNames": {
+            "description": "Dot-separated net path (e.g. 'subnet.node_id')"
+          },
+          "title": "Layout",
+          "type": "object"
+        },
+        "zoom": {
+          "default": 1.0,
+          "title": "Zoom",
+          "type": "number"
+        },
+        "pan": {
+          "default": [
+            0.0,
+            0.0
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pan",
+          "type": "array"
+        },
+        "selected": {
+          "items": {
+            "description": "Dot-separated net path (e.g. 'subnet.node_id')",
+            "type": "string"
+          },
+          "title": "Selected",
+          "type": "array"
+        }
+      },
+      "title": "ViewState",
+      "type": "object"
+    }
+  },
+  "description": "V2 flat source net file format \u2014 all paths are dot-separated strings.\n\nThe arcs list contains objects with ``source`` and ``target`` fields, sorted by source then\ntarget. Places, transitions, and refs use paths relative to this file's root net. ViewState is\noptional editor metadata. This DTO validates and serializes one source file; executable schema\nprojection goes through :class:`FlatNet` after loader/resolver processing.",
+  "properties": {
+    "fileVersion": {
+      "default": "2",
+      "title": "Fileversion",
+      "type": "string"
+    },
+    "net": {
+      "title": "Net",
+      "type": "string"
+    },
+    "arcs": {
+      "items": {
+        "$ref": "#/$defs/FlatArc"
+      },
+      "title": "Arcs",
+      "type": "array"
+    },
+    "places": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PlaceDef"
+      },
+      "propertyNames": {
+        "description": "Dot-separated net path (e.g. 'subnet.node_id')"
+      },
+      "title": "Places",
+      "type": "object"
+    },
+    "transitions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TransitionDef"
+      },
+      "propertyNames": {
+        "description": "Dot-separated net path (e.g. 'subnet.node_id')"
+      },
+      "title": "Transitions",
+      "type": "object"
+    },
+    "refs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/RefEntry"
+      },
+      "propertyNames": {
+        "description": "Dot-separated net path (e.g. 'subnet.node_id')"
+      },
+      "title": "Refs",
+      "type": "object"
+    },
+    "viewState": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ViewState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "net"
+  ],
+  "title": "FlatNetFile",
+  "type": "object"
+}
